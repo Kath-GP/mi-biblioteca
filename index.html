@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mi Biblioteca: tu estantería virtual de lecturas.">
+  <title>Mi Biblioteca — Estantería virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mi Biblioteca, inicio"><span class="brand-mark">M.</span> Mi Biblioteca</a>
+    <nav aria-label="Navegación principal">
+      <button class="nav-link active" data-view="library">Estantería</button>
+      <button class="nav-link" data-view="summary">Resumen anual</button>
+    </nav>
+    <button class="add-top" id="openAdd">＋ Añadir libro</button>
+  </header>
+
+  <main>
+    <section id="libraryView" class="view">
+      <div class="intro">
+        <p class="eyebrow">UN LUGAR PARA CADA HISTORIA</p>
+        <h1>Mi biblioteca<span>.</span></h1>
+        <p class="subtitle">Una colección de mundos, palabras y momentos.</p>
+        <div class="library-meta"><span id="bookCount">20 libros</span><span class="meta-dot">·</span><span id="yearLabel">Tu colección</span></div>
+        <div class="shelf-year-filter">
+          <label for="libraryYear">Mostrar lecturas de</label>
+          <select id="libraryYear" class="year-select"></select>
+        </div>
+      </div>
+
+      <div class="shelf-section">
+        <div class="shelf-heading"><span>LA ESTANTERÍA</span><span class="scroll-hint">Desliza horizontalmente ↔</span></div>
+        <div class="shelf-scroll" id="shelfScroll">
+          <div class="timeline" id="timeline" aria-label="Línea temporal de enero a diciembre"></div>
+          <div class="bookshelf" id="bookshelf" aria-label="Libros de tu biblioteca"></div>
+          <div class="shelf-front"></div>
+        </div>
+        <p class="shelf-note">Pasa el cursor sobre un libro para descubrir su portada. Selecciónalo para editarlo.</p>
+      </div>
+
+      <div class="legend"><span><i class="legend-dot"></i> Tu colección personal</span><span>Las valoraciones son de 1 a 5 estrellas</span></div>
+    </section>
+
+    <section id="summaryView" class="view hidden">
+      <div class="intro summary-intro">
+        <p class="eyebrow">UN AÑO ENTRE PÁGINAS</p>
+        <h1>Tu año lector<span>.</span></h1>
+        <p class="subtitle">Un pequeño vistazo a las historias que te acompañaron.</p>
+        <label class="year-select-label" for="summaryYear">Año de lectura</label>
+        <select id="summaryYear" class="year-select"></select>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">LIBROS LEÍDOS</span><strong id="statBooks">0</strong><span class="stat-foot">historias terminadas</span></article>
+        <article class="stat-card"><span class="stat-label">VALORACIÓN MEDIA</span><strong id="statRating">—</strong><span class="stat-foot">sobre 5 estrellas</span></article>
+        <article class="stat-card author-stat"><span class="stat-label">AUTOR MÁS LEÍDO</span><strong id="statTopAuthor">—</strong><span class="stat-foot" id="statTopAuthorCount">sin lecturas registradas</span></article>
+        <article class="stat-card"><span class="stat-label">MES MÁS LECTOR</span><strong id="statMonth">—</strong><span class="stat-foot">tu mes favorito para leer</span></article>
+      </div>
+      <div class="summary-columns">
+        <section class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">RITMO DE LECTURA</p><h2>Libros por mes</h2></div><span class="panel-note">Cada bloque representa un libro</span></div>
+          <div id="monthlyChart" class="monthly-chart"></div>
+        </section>
+        <section class="panel authors-panel">
+          <div class="panel-heading"><div><p class="eyebrow">TUS VOCES FAVORITAS</p><h2>Autores más leídos</h2></div></div>
+          <ol id="authorsList" class="authors-list"></ol>
+        </section>
+      </div>
+      <section class="panel read-list-panel">
+        <div class="panel-heading"><div><p class="eyebrow">MEMORIA DEL AÑO</p><h2>Todos tus libros</h2></div></div>
+        <div id="yearBooks" class="year-books"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer><span>MI BIBLIOTECA</span><span>Hecha para guardar historias.</span></footer>
+
+  <dialog id="bookDialog" class="book-dialog">
+    <form id="bookForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow" id="dialogEyebrow">NUEVA HISTORIA</p><h2 id="dialogTitle">Añadir un libro</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Cerrar">×</button></div>
+      <input type="hidden" id="bookId">
+      <div class="form-grid">
+        <label class="wide">Título<input id="titleInput" required maxlength="80" placeholder="El nombre del viento"></label>
+        <label>Autor/a<input id="authorInput" required maxlength="60" placeholder="Nombre del autor"></label>
+        <label>Mes de lectura<select id="monthInput" required></select></label>
+        <label>Año de lectura<select id="yearInput" required></select></label>
+        <label>Valoración <span class="muted">(1 a 5)</span><input id="ratingInput" type="number" min="1" max="5" step="0.1" value="4.5" required></label>
+        <label>Color de portada<select id="colorInput"><option value="plum">Ciruela</option><option value="moss">Musgo</option><option value="rust">Terracota</option><option value="ocean">Azul profundo</option><option value="sand">Arena</option><option value="rose">Rosa viejo</option><option value="night">Medianoche</option></select></label>
+        <label class="wide">Imagen del libro <span class="muted">(opcional · JPG, PNG o WebP)</span><input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp"><span class="image-help">La imagen se mostrará en la portada cuando el libro gire.</span><div id="imagePreviewWrap" class="image-preview-wrap hidden"><img id="imagePreview" alt="Vista previa de la portada"><button type="button" id="removeImage" class="remove-image">Quitar imagen</button></div></label>
+        <label class="wide">Frase o nota <span class="muted">(opcional)</span><textarea id="noteInput" rows="2" maxlength="160" placeholder="¿Qué recordarás de este libro?"></textarea></label>
+      </div>
+      <div class="form-actions"><button type="button" id="deleteBook" class="delete-btn hidden">Eliminar libro</button><span></span><button type="button" class="cancel-btn" id="cancelDialog">Cancelar</button><button type="submit" class="save-btn">Guardar libro</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
